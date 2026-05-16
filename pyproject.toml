@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pentit"
+version = "1.0.0"
+description = "Autonomous AI Penetration Testing Framework"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "PENTIT Team", email = "team@pentit.ai"}
+]
+keywords = ["security", "penetration-testing", "ai", "automation", "cybersecurity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Topic :: Security",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "anthropic>=0.21.0",
+    "openai>=1.12.0",
+    "httpx>=0.27.0",
+    "aiohttp>=3.9.0",
+    "pyyaml>=6.0.1",
+    "colorlog>=6.8.0",
+    "python-dateutil>=2.8.2",
+    "pydantic>=2.6.0",
+    "click>=8.1.7",
+    "rich>=13.7.0",
+    "dnspython>=2.6.0",
+    "python-nmap>=0.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.2.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+reporting = [
+    "jinja2>=3.1.0",
+    "markdown>=3.5.0",
+    "weasyprint>=60.0",
+]
+
+[project.scripts]
+pentit = "pentit.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/pentit/pentit"
+Repository = "https://github.com/pentit/pentit"
+Documentation = "https://docs.pentit.ai"
+
+[tool.setuptools.packages.find]
+exclude = ["tests", "tests.*", "examples", "docs"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
